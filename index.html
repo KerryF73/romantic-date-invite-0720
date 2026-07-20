@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f68fa9" />
+    <meta name="description" content="一份温柔又特别的约会邀请，轻触信封开启属于我们的 Moment。" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta property="og:title" content="想约你吃顿好吃的" />
+    <meta property="og:description" content="请收下这份为你准备的小小邀请。" />
+    <meta property="og:type" content="website" />
+    <title>给你的一封约会邀请</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell" id="app">
+      <div class="ambient" aria-hidden="true">
+        <span class="glow glow-one"></span>
+        <span class="glow glow-two"></span>
+        <span class="grain"></span>
+        <span class="pixel-star star-one"></span>
+        <span class="pixel-star star-two"></span>
+        <span class="pixel-star star-three"></span>
+      </div>
+
+      <button class="music-toggle" id="musicToggle" type="button" aria-label="打开背景音乐" aria-pressed="false">
+        <span class="music-disc" aria-hidden="true"><i></i></span>
+        <span class="music-label">音乐</span>
+      </button>
+      <audio id="bgMusic" loop preload="metadata"></audio>
+
+      <main class="screens" aria-live="polite">
+        <section class="screen screen-entry is-active" data-screen="entry" aria-labelledby="entryTitle">
+          <div class="entry-copy">
+            <p class="eyebrow" data-config="eyebrow">有人为你准备了一个特别的 Moment</p>
+            <h1 id="entryTitle">
+              <span data-config="headline">想约你吃顿好吃的</span>
+              <small>为你准备了一个小 <em>Moment</em></small>
+            </h1>
+            <p class="subtitle" data-config="entrySubtitle">请收下这份约饭邀请</p>
+          </div>
+
+          <div class="envelope-stage" id="envelopeStage" aria-hidden="true">
+            <span class="float-icon heart h1">♥</span>
+            <span class="float-icon heart h2">♥</span>
+            <span class="float-icon petal p1"></span>
+            <span class="float-icon petal p2"></span>
+            <span class="float-icon sparkle s1">✦</span>
+            <span class="float-icon sparkle s2">✧</span>
+            <div class="envelope-shadow"></div>
+            <div class="envelope">
+              <div class="letter">
+                <span class="letter-heart">♥</span>
+                <span class="letter-line"></span>
+                <span class="letter-line short"></span>
+              </div>
+              <div class="envelope-back"></div>
+              <div class="envelope-flap"></div>
+              <div class="envelope-front"></div>
+              <div class="heart-seal">♥</div>
+            </div>
+            <div class="burst-hearts" id="burstHearts"></div>
+          </div>
+
+          <button class="primary-button open-button" id="openInvitation" type="button">
+            <span data-config="openButton">轻触打开</span><b aria-hidden="true">→</b>
+          </button>
+          <p class="tiny-note">A tiny invitation, just for you.</p>
+        </section>
+
+        <section class="screen screen-message" data-screen="message" aria-labelledby="messageTitle" hidden>
+          <div class="section-heading">
+            <span class="step-kicker">01 · THE INVITATION</span>
+            <h2 id="messageTitle" data-config="messageTitle">想和你见面，不只是随口说说</h2>
+          </div>
+          <div class="message-paper">
+            <span class="paper-tape"></span>
+            <div class="type-lines" id="invitationText"></div>
+            <span class="paper-sign" id="paperSign"></span>
+          </div>
+          <div class="date-type-list" id="dateTypeList" aria-label="选择约会方式"></div>
+          <p class="selection-hint">选一个最让你心动的开始吧</p>
+        </section>
+
+        <section class="screen screen-options" data-screen="options" aria-labelledby="optionsTitle" hidden>
+          <div class="section-heading compact-heading">
+            <span class="step-kicker">02 · YOUR FAVORITE</span>
+            <h2 id="optionsTitle" data-config="optionsTitle">你更期待哪一种？</h2>
+            <p>不用想得太复杂，选你此刻喜欢的就好。</p>
+          </div>
+          <div class="option-groups" id="optionGroups"></div>
+          <button class="primary-button next-button" id="toFinal" type="button" disabled>
+            生成我的邀请函 <b aria-hidden="true">→</b>
+          </button>
+        </section>
+
+        <section class="screen screen-final" data-screen="final" aria-labelledby="finalTitle" hidden>
+          <div class="final-intro" id="finalIntro">
+            <span class="step-kicker">03 · ONE LAST QUESTION</span>
+            <div class="invitation-card" id="invitationCard">
+              <div class="card-stars" aria-hidden="true">✦　·　✧</div>
+              <p class="card-for">FOR <span id="recipientName"></span></p>
+              <h2 id="finalTitle" data-config="finalQuestion">所以，你愿意和我见面吗？</h2>
+              <div class="chosen-summary" id="chosenSummary"></div>
+              <div class="mini-bouquet" aria-hidden="true">
+                <span>✿</span><span>❀</span><span>✿</span>
+              </div>
+              <p class="card-from">With love, <span id="inviterName"></span></p>
+            </div>
+            <div class="answer-actions" id="answerActions">
+              <button class="primary-button yes-button" id="yesButton" type="button">当然愿意 <span>💗</span></button>
+              <button class="secondary-button think-button" id="thinkButton" type="button">让我想一下</button>
+            </div>
+            <p class="gentle-response" id="gentleResponse" role="status"></p>
+          </div>
+
+          <div class="success-view" id="successView" hidden>
+            <div class="success-icon" aria-hidden="true"><span>♥</span></div>
+            <p class="step-kicker">IT'S A DATE!</p>
+            <h2 data-config="successTitle">那就说好啦！</h2>
+            <p class="success-copy" data-config="successText">我已经开始期待见到你了。</p>
+            <div class="save-card" id="saveCard">
+              <div class="save-card-top">
+                <span>OUR LITTLE MOMENT</span>
+                <span>♥</span>
+              </div>
+              <div class="save-card-date" id="saveCardDate"></div>
+              <div class="save-card-details" id="saveCardDetails"></div>
+              <p>见面的日子，也会是值得收藏的日子。</p>
+              <div class="save-card-sign" id="saveCardSign"></div>
+            </div>
+            <p class="screenshot-tip">长按或截图，保存这份小小约定</p>
+            <div class="success-actions">
+              <button class="secondary-button" id="restartButton" type="button">重新体验</button>
+              <button class="primary-button share-button" id="shareButton" type="button">分享给 TA</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+      <div class="ripple-layer" id="rippleLayer" aria-hidden="true"></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script src="./config.js?v=1.0.1"></script>
+    <script src="./app.js?v=1.0.1"></script>
+  </body>
+</html>
